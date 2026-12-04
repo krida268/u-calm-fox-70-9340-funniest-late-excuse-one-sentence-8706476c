@@ -1,2 +1,2 @@
-import { mkdirSync, writeFileSync } from "node:fs"; import { join } from "node:path"; const entry = "Sorry I'm late — a street magician turned my car keys into a dove, and the dove wouldn't change back without a tip.";
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output"; mkdirSync(outputDir, { recursive: true }); writeFileSync(join(outputDir, "entry.txt"), entry, "utf8");
+const fs = await import("node:fs"); const path = await import("node:path"); const alibi = "Sorry I'm late — the elevator stopped at every floor to let more of a wedding party on, and somewhere between the ninth floor and the lobby I acquired a boutonnière, a dance partner, and an aunt.";
+const target = path.join(process.env.MAKEFUN_OUTPUT_DIR ?? "/output", "entry.txt"); fs.mkdirSync(path.dirname(target), { recursive: true }); fs.writeFileSync(target, alibi, "utf8");
